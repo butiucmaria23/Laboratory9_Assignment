@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Piano</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="panel">
+        <div class="row">
+          <div class="block">
+            <div class="label">Volume</div>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7">
+          </div>
+
+          <div class="block">
+            <div class="label">Wave</div>
+            <select id="wave">
+              <option value="sine">sine</option>
+              <option value="square">square</option>
+              <option value="sawtooth" selected>sawtooth</option>
+              <option value="triangle">triangle</option>
+            </select>
+          </div>
+
+          <div class="block">
+            <div class="label">Octave</div>
+            <div class="btns">
+              <button id="octDown">-</button>
+              <div id="octVal" class="pill">0</div>
+              <button id="octUp">+</button>
+            </div>
+          </div>
+
+          <div class="block wide">
+            <div class="label">ADSR</div>
+            <div class="adsr">
+              <div class="adsrItem">
+                <span>A</span><input id="attack" type="range" min="0.001" max="1" step="0.001" value="0.01">
+                <span class="num" id="aVal">0.01</span>
+              </div>
+              <div class="adsrItem">
+                <span>D</span><input id="decay" type="range" min="0.001" max="1" step="0.001" value="0.12">
+                <span class="num" id="dVal">0.12</span>
+              </div>
+              <div class="adsrItem">
+                <span>S</span><input id="sustain" type="range" min="0" max="1" step="0.01" value="0.7">
+                <span class="num" id="sVal">0.70</span>
+              </div>
+              <div class="adsrItem">
+                <span>R</span><input id="release" type="range" min="0.001" max="2" step="0.001" value="0.25">
+                <span class="num" id="rVal">0.25</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="label">Labels</div>
+            <button id="toggleLabels">Show/Hide</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div id="noteDisplay" class="display">—</div>
+          <div id="midiStatus" class="status">MIDI: not connected</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keyboardWrap">
+      <div id="keyboard" class="keyboard"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
